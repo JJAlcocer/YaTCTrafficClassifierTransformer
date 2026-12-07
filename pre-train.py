@@ -27,6 +27,12 @@ import PIL
 from engine import pretrain_one_epoch
 
 
+def get_default_device():
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def get_args_parser():
     parser = argparse.ArgumentParser('YaTC pre-training', add_help=False)
     parser.add_argument('--batch_size', default=128, type=int,
@@ -65,20 +71,20 @@ def get_args_parser():
                         help='epochs to warmup LR')
 
     # Dataset parameters
-    parser.add_argument('--data_path', default='./data/ISCXVPN2016_MFR', type=str,
+    parser.add_argument('--data_path', default='./data/YaTC_datasets/CICIoT2022_MFR', type=str,
                         help='dataset path')
 
     parser.add_argument('--output_dir', default='./output_dir',
                         help='path where to save, empty for no saving')
     parser.add_argument('--log_dir', default='./output_dir',
                         help='path where to tensorboard log')
-    parser.add_argument('--device', default='cuda',
+    parser.add_argument('--device', default=get_default_device(),
                         help='device to use for training / testing')
     parser.add_argument('--seed', default=0, type=int)
     parser.add_argument('--resume', default='',
                         help='resume from checkpoint')
 
-    parser.add_argument('--num_workers', default=10, type=int)
+    parser.add_argument('--num_workers', default=2, type=int)
     parser.add_argument('--pin_mem', action='store_true',
                         help='Pin CPU memory in DataLoader for more efficient (sometimes) transfer to GPU.')
     parser.add_argument('--no_pin_mem', action='store_false', dest='pin_mem')
@@ -102,13 +108,15 @@ def main(args):
     print("{}".format(args).replace(', ', ',\n'))
 
     device = torch.device(args.device)
+    use_pin_memory = args.pin_mem and device.type == "cuda"
 
     # fix the seed for reproducibility
     seed = args.seed + misc.get_rank()
     torch.manual_seed(seed)
     np.random.seed(seed)
 
-    cudnn.benchmark = True
+    if device.type == "cuda":
+        cudnn.benchmark = True
 
     mean = [0.5]
     std = [0.5]
@@ -142,7 +150,7 @@ def main(args):
         dataset_train, sampler=sampler_train,
         batch_size=args.batch_size,
         num_workers=args.num_workers,
-        pin_memory=args.pin_mem,
+        pin_memory=use_pin_memory,
         drop_last=True,
     )
 

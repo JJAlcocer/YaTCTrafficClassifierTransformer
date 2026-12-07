@@ -1,0 +1,21 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# macOS & Xcode metadata
+.DS_Store
+*.xcuserdatad/
+xcuserdata/
+
+# Large network traffic data & outputs
+data/
+*.pcap
+*.pcapng
+*.csv
+output_dir/
+results/
+*.log
