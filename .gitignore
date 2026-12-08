@@ -17,5 +17,5 @@ data/
 *.pcapng
 *.csv
 output_dir/
-results/
-*.log
+output_dir*/
+results/*.log

@@ -1,0 +1,62 @@
+==========================================
+YaTC Final Evaluation Results (Best Epoch)
+==========================================
+Dataset: ./data/CICIoT2023_All_MFR
+Train Samples: 7680 | Test Samples: 1920
+Model Parameters: 1,864,160 (1.86M)
+Total Training Time (15 epochs on mps): 0:23:12
+Accuracy: 0.8724 (87.24%)
+Balanced Accuracy: 0.8724 (87.24%)
+Weighted F1: 0.8744
+Macro F1: 0.8744
+
+--- Per-Class Classification Report ---
+                         precision    recall  f1-score   support
+
+       Backdoor_Malware     0.6667    0.5667    0.6126        60
+          BenignTraffic     0.9643    0.9000    0.9310        60
+       BrowserHijacking     0.8596    0.8167    0.8376        60
+       CommandInjection     0.6000    0.6500    0.6240        60
+ DDoS-ACK_Fragmentation     0.9649    0.9167    0.9402        60
+       DDoS-HTTP_Flood-     1.0000    1.0000    1.0000        60
+DDoS-ICMP_Fragmentation     0.8923    0.9667    0.9280        60
+      DDoS-PSHACK_Flood     0.9434    0.8333    0.8850        60
+       DDoS-RSTFINFlood     0.9831    0.9667    0.9748        60
+         DDoS-SYN_Flood     0.9833    0.9833    0.9833        60
+         DDoS-SlowLoris     0.9804    0.8333    0.9009        60
+DDoS-SynonymousIP_Flood     0.8929    0.8333    0.8621        60
+         DDoS-TCP_Flood     1.0000    1.0000    1.0000        60
+         DDoS-UDP_Flood     0.9333    0.9333    0.9333        60
+ DDoS-UDP_Fragmentation     1.0000    1.0000    1.0000        60
+           DNS_Spoofing     0.7761    0.8667    0.8189        60
+   DictionaryBruteForce     0.9091    1.0000    0.9524        60
+         DoS-HTTP_Flood     1.0000    1.0000    1.0000        60
+          DoS-SYN_Flood     1.0000    0.9667    0.9831        60
+          DoS-TCP_Flood     0.9825    0.9333    0.9573        60
+          DoS-UDP_Flood     0.9524    1.0000    0.9756        60
+       MITM-ArpSpoofing     1.0000    0.9833    0.9916        60
+     Mirai-greeth_flood     1.0000    1.0000    1.0000        60
+         Mirai-udpplain     0.9180    0.9333    0.9256        60
+    Recon-HostDiscovery     0.6711    0.8500    0.7500        60
+           Recon-OSScan     1.0000    0.8667    0.9286        60
+        Recon-PingSweep     0.5949    0.7833    0.6763        60
+         Recon-PortScan     0.9455    0.8667    0.9043        60
+           SqlInjection     0.7903    0.8167    0.8033        60
+       Uploading_Attack     0.5067    0.6333    0.5630        60
+      VulnerabilityScan     0.9348    0.7167    0.8113        60
+                    XSS     0.5556    0.5000    0.5263        60
+
+               accuracy                         0.8724      1920
+              macro avg     0.8813    0.8724    0.8744      1920
+           weighted avg     0.8813    0.8724    0.8744      1920
+
+
+--- Confusion Matrix (rows=true, cols=predicted) ---
+[[34  0  0 ... 10  0  6]
+ [ 1 54  0 ...  0  0  0]
+ [ 1  0 49 ...  1  0  0]
+ ...
+ [ 4  0  0 ... 38  0  8]
+ [ 0  0  1 ...  0 43  0]
+ [ 4  1  0 ...  9  1 30]]
+==========================================
